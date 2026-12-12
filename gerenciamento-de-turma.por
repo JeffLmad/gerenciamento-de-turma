@@ -1,5 +1,7 @@
 programa
 {
+	inclua biblioteca Util
+	inclua biblioteca Tipos
 	funcao cadastra_aluno(cadeia quadro_aluno[][],inteiro qtd_aluno)
 	{
 		cadeia nome_aluno,mes_nascimento_aluno,turma_aluno,nota_um,nota_dois,nota_tres
@@ -23,6 +25,34 @@ programa
 		leia(nota_tres)
 		quadro_aluno[qtd_aluno][5] = nota_tres
 	}
+	
+	funcao real media_turma(cadeia quadro_aluno[][],inteiro qtd_aluno,cadeia turma)
+	{
+		
+		real soma = 0.0, media=0.0, N1=0.0, N2=0.0 , N3 =0.0
+		inteiro qtd_nota=0
+		
+		para(inteiro i=0;i<qtd_aluno;i++)
+		{
+			
+			se(quadro_aluno[i][2] == turma)
+			{
+				N1 = Tipos.cadeia_para_real(quadro_aluno[i][3])
+				N2 = Tipos.cadeia_para_real(quadro_aluno[i][4])
+				N3 = Tipos.cadeia_para_real(quadro_aluno[i][5])
+				soma = soma+N1+N2+N3
+				qtd_nota+=3
+			}
+		}
+		se(qtd_nota > 0)
+		{
+		    retorne soma/qtd_nota
+		}
+		senao
+		{
+		    retorne 0.0
+		}
+	}
 
 	funcao inicio()
 	{
@@ -45,7 +75,15 @@ programa
 					escreva("Não temos mais vagas.")
 				}			
 			}
-			
+			se(opcao==2)
+			{
+				escreva("Qual turma gostaria de saber a média? ")
+				leia(turma)
+				media_sala = media_turma(quadro_aluno,qtd_aluno,turma)
+				escreva("A média geral da turma ", turma," é:\n",media_sala,"\n")
+				Util.aguarde(5000)
+				limpa()
+			}
 		}enquanto(verdadeiro)
 	}		
 }
@@ -54,9 +92,9 @@ programa
  * Esta seção do arquivo guarda informações do Portugol Studio.
  * Você pode apagá-la se estiver utilizando outro editor.
  * 
- * @POSICAO-CURSOR = 1122; 
+ * @POSICAO-CURSOR = 1934; 
  * @PONTOS-DE-PARADA = ;
- * @SIMBOLOS-INSPECIONADOS = {quadro_aluno, 3, 30, 12};
+ * @SIMBOLOS-INSPECIONADOS = {quadro_aluno, 5, 30, 12}-{soma, 32, 7, 4}-{media, 32, 19, 5}-{N1, 32, 30, 2}-{N2, 32, 38, 2}-{N3, 32, 47, 2};
  * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
  * @FILTRO-ARVORE-TIPOS-DE-SIMBOLO = variavel, vetor, matriz, funcao;
  */
